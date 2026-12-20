@@ -1,16 +1,16 @@
-name: Refresh contribution snake
+name: Refresh city lights
 on:
   schedule:
     - cron: '27 3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [generate.mjs, skyline.mjs, .github/workflows/snake.yml]
+    paths: [generate.mjs, skyline.mjs, .github/workflows/city.yml]
 
 permissions:
   contents: write
 
-concurrency: contribution-snake
+concurrency: city-lights
 
 jobs:
   refresh:
@@ -21,9 +21,9 @@ jobs:
       - run: node generate.mjs
       - name: Publish changed artwork
         run: |
-          git add snake.svg still.svg
+          git add city.svg sunset.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh contribution snake'
+          git commit -m 'Refresh city lights'
           git push

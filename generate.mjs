@@ -21,108 +21,60 @@ for (const [tag] of (await calendar()).matchAll(/<td\b[^>]*>/g)) {
   cells.set(x*7+y,level);
 }
 assert(cells.size>=360 && cells.size<=378, 'Unexpected calendar, preserving last good image');
-const weeks = Math.floor(Math.max(...cells.keys())/7)+1;
-const active = new Set([...cells.keys()].filter(id=>cells.get(id)));
-const pickups = new Map();
-const route = [-7,-14,-21,-28,-35].reverse();
-// Find the nearest remaining day, keeping the head clear of the last four positions.
-while (active.size) {
-  const start=route.at(-1);
-  const queue=[start], parent=new Map([[start,null]]);
-  const blocked=new Set(route.slice(-4));
-  let goal;
-  for (const pos of queue) {
-    if (active.has(pos)) { goal=pos; break; }
-    const next=[pos+7,pos-7];
-    if (pos%7!==6) next.push(pos+1);
-    if (pos%7!==0) next.push(pos-1);
-    for (const n of next) {
-      if(n<0 || n>=7*weeks || blocked.has(n) || parent.has(n)) continue;
-      parent.set(n,pos);
-      queue.push(n);
-    }
-  }
-  assert(goal!==undefined);
-  const path=[];
-  for(let n=goal;n!==start;n=parent.get(n)) path.push(n);
-  route.push(...path.reverse());
-  pickups.set(goal,route.length-5);
-  active.delete(goal);
+const levels=[...cells].sort(([a],[b])=>a-b).map(([,v])=>v).filter(Boolean);
+const colors=['','#ff9774','#ffaf76','#ffd080','#fff2ad'];
+// Distribute one lit window per active day across the apartment blocks.
+// A coprime stride visits every window once before repeating.
+let blocks='';
+for(let b=0;b<16;b++){
+  const y=65+(b*7)%5;
+  blocks+=`<path fill="${['#1d1b39','#14152e','#221b3c'][b%3]}" d="M${18*b} ${y}h17v30h-17z"/>`;
 }
-const steps=route.length-5;
-const duration=Math.max(10,steps*0.118+3);
-const percent=t=>(t*92/Math.max(1,steps)).toFixed(4)+'%';
-const left=(1152-weeks*20+4)/2;
-const point=id=>[left+Math.floor(id/7)*20,355+id%7*20];
-const palette=['#242841','#125746','#16875c','#34bf7a','#74f6a9'];
-const rect=(x,y,w,h,color,attr='')=>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${color}" ${attr}/>`;
-let css='', board='', snake='', bar='';
-for(let id=0;id<weeks*7;id++){
-  const [x,y]=point(id);
-  board+=rect(x,y,16,16,palette[0]);
+for(let i=0;i<384;i++){
+  const slot=i*137%384;
+  const x=2+Math.floor(slot/24)*18+(slot%4)*4;
+  const y=70+Math.floor((slot%24)/4)*4;
+  blocks+=`<path fill="${colors[levels[i]] || '#33294c'}" d="M${x} ${y}h2v2h-2z"/>`;
 }
-let index=0, score='';
-const total=pickups.size;
-function counter(n,from,to) {
-  const key='score'+n;
-  css+=`@keyframes ${key}{0%{opacity:0}${from}{opacity:1}${to}{opacity:0}}
-    .${key}{animation:${key} ${duration}s steps(1,end) infinite}\n`;
-  return `<text x="1104" y="543" text-anchor="end" fill="#ffc17c" opacity="0" class="${key}">${n} / ${total}</text>`;
+
+function car(n) {
+  const lamps=Array.from({length:8},(_,i)=>
+    `<path fill="${(i+n)%3?'#ffe2a0':'#ffae77'}" d="M${3+i*6} 3h4v4h-4z"/>`).join('');
+  return `<g transform="translate(${n*54} 0)">
+    <path fill="#39305c" d="M0 2h52v9H0z"/>
+    <path fill="#aa7396" d="M1 1h50v1H1zM9 0h9v1H9zM34 0h9v1h-9z"/>
+    <path fill="#ee736d" d="M0 8h52v1H0z"/>
+    <path fill="#121329" d="M4 11h8v1H4zM40 11h8v1h-8zM52 9h2v1h-2z"/>
+    ${lamps}
+    <path fill="#725080" d="M14 2h6v9h-6zM32 2h6v9h-6z"/>
+    <path fill="#ffd496" d="M15 3h4v4h-4zM33 3h4v4h-4z"/>
+    <path stroke="#43385e" stroke-width=".6" d="M17 3v8M35 3v8"/>
+  </g>`;
 }
-let start='0%';
-for(const [id,t] of pickups) {
-  const [x,y]=point(id),color=palette[cells.get(id)];
-  css+=`@keyframes eat${index}{0%{opacity:1}${percent(t)},100%{opacity:0}}
-    .day${index}{animation:eat${index} ${duration}s steps(1,end) infinite}
-    @keyframes fill${index}{0%{opacity:0}${percent(t)},100%{opacity:1}}
-    .fill${index}{animation:fill${index} ${duration}s steps(1,end) infinite}
-  `;
-  board+=rect(x,y,16,16,color,`class="day${index}"`);
-  const width=850/pickups.size;
-  bar+=rect(48+index*width,526,width+0.3,14,'#63e6a4',`opacity="0" class="fill${index}"`);
-  score+=counter(index,start,percent(t));
-  start=percent(t);
-  index++;
-}
-score+=counter(total,start,'100%');
-for(let segment=4;segment>=0 && steps;segment--) {
-  const size=18-segment*2;
-  const offset=(16-size)/2;
-  let frames='';
-  for(let t=0;t<=steps;t++){
-    const i=t+4-segment;
-    if(t>0 && t<steps && route[i+1]-route[i]===route[i]-route[i-1]) continue;
-    const [x,y]=point(route[i]);
-    frames+=`${percent(t)}{transform:translate(${x+offset}px,${y+offset}px)}`;
-  }
-  css+=`@keyframes move${segment}{${frames}100%{transform:translate(${point(route.at(-1-segment))[0]+offset}px,${point(route.at(-1-segment))[1]+offset}px)}}
-  .s${segment}{animation:move${segment} ${duration}s linear infinite}\n`;
-  snake+=`<g class="s${segment}">${rect(0,0,size,size,['#fff2bf','#ffcf75','#ffa46f','#f57880','#cc648f'][segment])}
-    ${segment===0?'<path fill="#101225" d="M4 6h3v5H4zM11 6h3v5h-3z"/>':''}</g>`;
-}
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="576" viewBox="0 0 1152 576">
-<title>Shreyan · Contribution snake</title>
-<desc>Sunset over the city. A snake eats the green squares from ${pickups.size} active days on my GitHub calendar. Each day fills one section of the meter.</desc>
-<style>
+function city(animated){
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="460" viewBox="0 0 1152 460">
+<title>Shreyan · Last train home</title>
+<desc>Sunset above a passing train. ${levels.length} apartment windows glow for ${levels.length} active GitHub days over the past year.</desc>
+${animated?`<style>
+@keyframes pass{from{transform:translateX(-220px)}to{transform:translateX(300px)}}
+.train{animation:pass 17s linear -9s infinite}
 @keyframes blink{50%{opacity:0}}
 .cursor{animation:blink 1.4s steps(1) infinite}
-${css}
-</style>
-<rect width="1152" height="576" fill="#101225"/>
+</style>`:''}
+<rect width="1152" height="460" fill="#101225"/>
 ${skyline()}
-<g font-family="Consolas, 'Liberation Mono', monospace" font-size="28" font-weight="bold">
-  <text x="48" y="325" fill="#fff1d8" letter-spacing="2">CONTRIBUTION SNAKE</text>
-  <text x="1104" y="325" text-anchor="end" fill="#76e7ac">${pickups.size} ACTIVE DAYS</text>
-  ${score}
-</g>
-${board}
-<g class="game">${rect(48,526,850,14,'#242841')}</g>
-<g class="game">${bar}${snake}</g>
-</svg>\n`;
-// Choose reduced motion in the README. Embedded SVGs can receive a
-// different motion preference from the page that displays them.
-writeFileSync('snake.svg',svg);
-writeFileSync('still.svg',svg.replace(/<style>[\s\S]*?<\/style>/,
-  '<style>.game{display:none}</style>'));
-console.log({days:cells.size, pickups:pickups.size, steps, duration, bytes:svg.length});
+<g transform="scale(4)" shape-rendering="crispEdges">
+${blocks}
+<path fill="#29203f" d="M0 94H288V106H0z"/>
+<g transform="translate(0 94)">
+<g class="train" transform="translate(35 0)">
+${[0,1,2,3].map(car).join('')}
+<path fill="#ff656d" d="M0 6h2v2H0z"/>
+<path fill="#ffffc5" d="M212 6h2v2h-2z"/>
+</g></g>
+<path fill="#715079" d="M0 106h288v1H0zM0 109h288v1H0z"/>
+</g></svg>\n`;
+}
+writeFileSync('city.svg',city(true));
+writeFileSync('sunset.svg',city(false));
+console.log(levels.length,'lit windows');
