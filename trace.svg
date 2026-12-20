@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="350" viewBox="0 0 1080 350" role="img" aria-labelledby="title desc">
+<title id="title">Shreyan Khandelwal</title>
+<desc id="desc">A pixel-art chip and an illustrative waveform showing register x5 incrementing from 41 to 42 at a rising clock edge.</desc>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#2c3648"/></pattern>
+  <linearGradient id="ink"><stop stop-color="#62f5cc"/><stop offset="1" stop-color="#8ad8ff"/></linearGradient>
+</defs>
+<rect width="1080" height="350" rx="22" fill="#101522"/>
+<rect width="1080" height="350" rx="22" fill="url(#grid)"/>
+<g font-family="Consolas, 'Liberation Mono', monospace">
+  <g fill="#75f0ce" font-size="20" font-weight="bold" letter-spacing="3">
+    <text x="48" y="55">ECE  /  MIT MANIPAL</text>
+  </g>
+  <text x="44" y="127" fill="#f4f6ff" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">Shreyan Khandelwal</text>
+  <text x="48" y="181" font-size="28" fill="#acb9d1">x = x + 1<tspan fill="#697793">  →  </tspan><tspan fill="#ffc686">addi x5, x5, 1</tspan></text>
+  <g transform="translate(890 50)">
+    <g stroke="#8191ae" stroke-width="8"><path d="M18 0v-13 M18 116v13 M0 18h-13 M116 18h13"/>
+<path d="M34 0v-13 M34 116v13 M0 34h-13 M116 34h13"/>
+<path d="M50 0v-13 M50 116v13 M0 50h-13 M116 50h13"/>
+<path d="M66 0v-13 M66 116v13 M0 66h-13 M116 66h13"/>
+<path d="M82 0v-13 M82 116v13 M0 82h-13 M116 82h13"/>
+<path d="M98 0v-13 M98 116v13 M0 98h-13 M116 98h13"/></g>
+    <rect width="116" height="116" rx="10" fill="#263349" stroke="#a3b3d0" stroke-width="3"/>
+    <rect x="10" y="10" width="96" height="96" rx="5" fill="#101522"/>
+    <path fill="url(#ink)" d="M31 32h12v21H31z M73 32h12v21H73z M31 66h9v9h36v-9h9v9h-9v9H40v-9h-9z"/>
+    <circle cx="18" cy="98" r="3" fill="#ffc686"/>
+  </g>
+  <path stroke="#354056" d="M48 211H1032"/>
+  <g font-size="22" fill="#acb9d1"><text x="48" y="258">clk</text><text x="48" y="311">x5</text></g>
+  <path fill="none" stroke="#77ecd0" stroke-width="3" d="M126 261h74v-24h110v24h110v-24h110v24h110v-24h110v24h110v-24h110v24h62"/>
+  <path fill="none" stroke="#b39bff" stroke-width="2.5" d="M126 283H630l20 36h382 M126 319H630l20-36h382"/>
+  <path stroke="#ffc686" stroke-width="2" stroke-dasharray="5 5" d="M640 225v106"/>
+  <circle cx="640" cy="237" r="5" fill="#ffc686"/>
+  <g font-size="24" text-anchor="middle" font-weight="bold"><text x="378" y="309" fill="#d3c6ff">41</text><text x="836" y="309" fill="#ffc686">42</text></g>
+</g>
+</svg>
