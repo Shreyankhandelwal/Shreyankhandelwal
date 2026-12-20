@@ -1,12 +1,21 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./sunset.svg">
-  <img width="100%" src="./city.svg" alt="Shreyan Khandelwal • A pixel-art sunset over the city. A commuter train passes apartments lit by my GitHub activity.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./board-static.svg">
+  <img width="100%" src="./board.svg" alt="Shreyan Khandelwal • ECE at MIT Manipal • Digital design and computer architecture">
 </picture>
 
-Hey, I’m **Shreyan**. I study electronics and communication engineering at **MIT Manipal**.
+I’m an electronics and communication engineering student at **MIT Manipal**. I’m building a **32-bit RISC-V processor** in Verilog to understand how instructions move through a CPU.
 
-I like making computers do things so I don’t have to. Somehow that’s turned into building a [RISC-V CPU](https://github.com/Shreyankhandelwal/riscv-cpu-from-scratch) in Verilog.
+Lately I’ve been exploring branch prediction. How much can you tell about the next branch from the last few decisions?
 
-`~/circuits`  [HDLBits solutions](https://github.com/Shreyankhandelwal/HDLbits_Solutions/tree/master/circuits) · [Testbenches](https://github.com/Shreyankhandelwal/HDLbits_Solutions/tree/master/verification_testbenches)<br>
-`~/notes`  [Git, GitHub & Markdown](https://github.com/Shreyankhandelwal/Prism_task1#readme)<br>
-`~/city`  [Each glowing apartment window marks a day I contributed on GitHub.](https://github.com/Shreyankhandelwal/Shreyankhandelwal/blob/main/generate.mjs)
+<picture>
+  <source media="(max-width: 760px)" srcset="./stack-mobile.svg">
+  <img width="100%" src="./stack.svg" alt="Languages — Verilog and SystemVerilog for RTL and testbenches, C and RISC-V assembly for firmware, Python for simulators. Software — Icarus Verilog, GTKWave, pytest, Matplotlib, Git, VS Code and Make.">
+</picture>
+
+### Projects & notes
+
+<img src="./logic.svg" width="22" height="22" align="center" alt=""> &nbsp; [**HDLBits**](https://github.com/Shreyankhandelwal/HDLbits_Solutions) &nbsp; · &nbsp; [Circuits](https://github.com/Shreyankhandelwal/HDLbits_Solutions/tree/master/circuits) &nbsp; · &nbsp; [Testbenches](https://github.com/Shreyankhandelwal/HDLbits_Solutions/tree/master/verification_testbenches)
+
+<img src="./core.svg" width="22" height="22" align="center" alt=""> &nbsp; [**RISC-V CPU**](https://github.com/Shreyankhandelwal/riscv-cpu-from-scratch) &nbsp; · &nbsp; In progress
+
+<img src="./book.svg" width="22" height="22" align="center" alt=""> &nbsp; [**Git, GitHub & Markdown**](https://github.com/Shreyankhandelwal/Prism_task1#readme) &nbsp; · &nbsp; A beginner’s guide
