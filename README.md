@@ -1,4 +1,7 @@
-<img width="100%" src="./arcade.svg" alt="Shreyan Khandelwal • A pixel-art sunset over the city. A snake eats my GitHub contribution squares and fills the meter below.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./still.svg">
+  <img width="100%" src="./snake.svg" alt="Shreyan Khandelwal • A pixel-art sunset over the city. A snake eats my GitHub contribution squares and fills the meter below.">
+</picture>
 
 Hey, I’m **Shreyan**. I study electronics and communication engineering at **MIT Manipal**.
 

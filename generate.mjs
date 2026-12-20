@@ -105,12 +105,9 @@ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="576" vie
 <title>Shreyan · Contribution snake</title>
 <desc>Sunset over the city. A snake eats the green squares from ${pickups.size} active days on my GitHub calendar. Each day fills one section of the meter.</desc>
 <style>
-@media (prefers-reduced-motion: no-preference){
 @keyframes blink{50%{opacity:0}}
 .cursor{animation:blink 1.4s steps(1) infinite}
 ${css}
-}
-@media (prefers-reduced-motion: reduce){.game{display:none}}
 </style>
 <rect width="1152" height="576" fill="#101225"/>
 ${skyline()}
@@ -123,5 +120,9 @@ ${board}
 <g class="game">${rect(48,526,850,14,'#242841')}</g>
 <g class="game">${bar}${snake}</g>
 </svg>\n`;
-writeFileSync('arcade.svg',svg);
+// Choose reduced motion in the README. Embedded SVGs can receive a
+// different motion preference from the page that displays them.
+writeFileSync('snake.svg',svg);
+writeFileSync('still.svg',svg.replace(/<style>[\s\S]*?<\/style>/,
+  '<style>.game{display:none}</style>'));
 console.log({days:cells.size, pickups:pickups.size, steps, duration, bytes:svg.length});
